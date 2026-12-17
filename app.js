@@ -14,31 +14,64 @@ function unpack(code) {
   return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
 }
 
+// Dibuixa una quadrícula: val igual per al QR i per al nom de la portada.
+function drawGrid(n, isDark, label) {
+  let path = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (isDark(y, x)) path += `M${x} ${y}h1v1h-1z`;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${n} ${n}`);
+  svg.setAttribute("shape-rendering", "crispEdges");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", label);
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", path);
+  svg.append(p);
+  $("code").replaceChildren(svg);
+}
 function drawQr(content) {
   // Correcció M (0) si és curt; L (1) si és llarg, perquè els quadrets surtin més grans.
   const qr = new QRCode(-1, content.length > 300 ? 1 : 0);
   qr.addData(content);
   qr.make();
-  const n = qr.getModuleCount(), margin = 4;
-  let path = "";
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) path += `M${x + margin} ${y + margin}h1v1h-1z`;
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", `0 0 ${n + margin * 2} ${n + margin * 2}`);
-  svg.setAttribute("shape-rendering", "crispEdges");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Codi QR amb el text");
-  const p = document.createElementNS(ns, "path");
-  p.setAttribute("d", path);
-  p.setAttribute("fill", "#000");
-  svg.append(p);
+  drawGrid(qr.getModuleCount(), (y, x) => qr.isDark(y, x), "Codi QR amb el text");
+  $("code").className = "code ready";
+}
+const NAME = [
+  "XXXXXXX...........XXXXXXX",
+  "X.....X...........X.....X",
+  "X.XXX.X...........X.XXX.X",
+  "X.XXX.X...........X.XXX.X",
+  "X.XXX.X...........X.XXX.X",
+  "X.....X...........X.....X",
+  "XXXXXXX...........XXXXXXX",
+  ".........................",
+  ".........................",
+  "...XXX.XXX.XXX.XXX.XXX...",
+  "...X.X.X.X.X...X...X.X...",
+  "...XXX.XXX.XXX.XXX.XXX...",
+  "...X...X.X...X...X.X.X...",
+  "...X...X.X.XXX.XXX.X.X...",
+  ".........................",
+  "...........X.X.XXX.......",
+  "...........X.X.X.X.......",
+  "........XX.XXX.X.X.......",
+  "XXXXXXX....X.X.X.X.......",
+  "X.....X....X.X.XXX.......",
+  "X.XXX.X..................",
+  "X.XXX.X..................",
+  "X.XXX.X..................",
+  "X.....X..................",
+  "XXXXXXX..................",
+];
+function drawName() {
+  drawGrid(NAME.length, (y, x) => NAME[y][x] === "X", "Passa-ho");
   $("code").className = "code";
-  $("code").replaceChildren(svg);
 }
 function noQr(message) {
   const p = document.createElement("p");
   p.textContent = message;
-  $("code").className = "code empty";
+  $("code").className = "code";
   $("code").replaceChildren(p);
 }
 
@@ -48,7 +81,7 @@ function update() {
   const bytes = new TextEncoder().encode(text);
   $("clear").hidden = !text;
   $("note").textContent = "";
-  if (!text) return noQr("");
+  if (!text) return drawName();
   if (bytes.length > MAX_BYTES) return noQr(`És massa llarg per a un QR. Escurça'l una mica.`);
   drawQr(`${SITE}#${pack(bytes)}`);
   timer = setTimeout(() => {
@@ -105,6 +138,7 @@ function stopCamera() {
   if (stream) stream.getTracks().forEach((t) => t.stop());
   stream = null;
   $("video").srcObject = null;
+  $("video").hidden = true;
   $("camera").hidden = true;
 }
 function cameraError(error) {
@@ -134,7 +168,6 @@ async function scan() {
     if ($("camera").hidden) return;
     stopCamera();
     $("camera").hidden = false;
-    $("video").hidden = true;
     $("camnote").textContent = cameraError(error);
   }
 }
@@ -172,4 +205,5 @@ $("copy").addEventListener("click", async () => {
   }
 });
 addEventListener("hashchange", receive);
+update();
 receive();

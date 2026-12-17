@@ -1,42 +1,56 @@
-/* Blanc i negre, com un QR. */
-:root { --bg: #fff; --ink: #000; --soft: #666; --line: #000; --ghost: #e4e4e4; }
-@media (prefers-color-scheme: dark) { :root { --bg: #000; --ink: #fff; --soft: #999; --line: #777; --ghost: #262626; } }
+/* Mitja pantalla per escriure i mitja per al QR, que va sobre groc: prou clar perquè qualsevol càmera el llegeixi. */
+:root { --bg: #fff; --ink: #111; --soft: #666; --sign: #ffd60a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111; --ink: #fff; --soft: #a0a0a0; } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 16px/1.45 Arial, Helvetica, sans-serif; }
-header, main, footer { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 20px; }
-header { padding-top: 20px; padding-bottom: 48px; font-weight: 700; }
-header a { text-decoration: none; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); color: var(--ink); font: 16px/1.45 Arial, Helvetica, sans-serif; }
 a { color: inherit; }
-h1 { margin: 0 0 10px; font-size: 16px; font-weight: 400; }
-.pair { display: grid; grid-template-columns: 1fr 400px; gap: 20px; }
-.write { display: flex; flex-direction: column; min-width: 0; }
-textarea { flex: 1; width: 100%; resize: none; padding: 12px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); color: inherit; font: 20px/1.4 Consolas, Menlo, monospace; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-.under { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 44px; margin-bottom: -44px; color: var(--soft); }
-.code { width: 100%; aspect-ratio: 1; background: #fff; }
-.code.empty { display: grid; place-items: center; padding: 24px; background: var(--ghost); text-align: center; }
-.code p { margin: 0; }
-.code svg { width: 100%; height: 100%; display: block; }
-button { font: inherit; min-height: 52px; padding: 0 24px; border: 0; border-radius: 0; background: var(--ink); color: var(--bg); cursor: pointer; }
-.link { min-height: 44px; padding: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-align: left; line-height: 44px; }
-.from { margin: 64px 0 0; }
+.side { display: flex; flex-direction: column; min-width: 0; padding: 40px; }
+main, #send { flex: 1; display: flex; flex-direction: column; }
+h1 { margin: 0 0 28px; max-width: 14em; font-size: 30px; line-height: 1.15; font-weight: 700; }
+textarea { flex: 1; min-height: 180px; width: 100%; resize: none; padding: 0 0 0 16px; border: 0; border-left: 8px solid var(--sign); border-radius: 0; background: none; color: inherit; caret-color: var(--ink); font: 26px/1.4 Consolas, Menlo, monospace; }
+textarea:focus { outline: 0; border-left-color: var(--ink); }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.under { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; margin: 8px 0 20px; }
+.from { margin: 0; max-width: 36em; }
+button { font: inherit; font-weight: 700; min-height: 64px; padding: 0 24px; border: 0; border-radius: 0; background: #111; color: #fff; cursor: pointer; }
+.link { min-height: 44px; padding: 0; background: none; color: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; text-align: left; line-height: 44px; }
 .from .link { display: inline; min-height: 0; line-height: inherit; }
-#camera, #receive { max-width: 560px; }
-#camera p { margin: 0 0 12px; color: var(--soft); }
-video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; }
+footer { margin-top: 32px; color: var(--soft); font-size: 14px; }
+footer p { margin: 0 0 4px; max-width: 40em; }
+
+.panel { position: sticky; top: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; background: var(--sign); color: #111; overflow: hidden; }
+.code { width: min(76%, 76vh); }
+.code svg { display: block; width: 100%; }
+.code p { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; }
+video { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; background: #111; }
 video.mirror { transform: scaleX(-1); }
+body:has(#video:not([hidden])) #code { display: none; }
+body:has(#video:not([hidden])) .panel { padding: 0; }
+
+/* En rebre el text, tota la pàgina és groga: és el mateix color que s'acaba d'escanejar. */
+body:has(#receive:not([hidden])) { grid-template-columns: 1fr; background: var(--sign); color: #111; }
+body:has(#receive:not([hidden])) .panel { display: none; }
+body:has(#receive:not([hidden])) footer { color: #4d4000; }
+body:has(#receive:not([hidden])) .side { width: 100%; max-width: 720px; margin: 0 auto; }
 #receive { display: flex; flex-direction: column; align-items: flex-start; }
-#receive #copy { width: 100%; margin-bottom: 8px; }
-.got { width: 100%; margin: 0 0 20px; max-height: 50vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 24px/1.4 Consolas, Menlo, monospace; user-select: all; -webkit-user-select: all; }
-footer { margin-top: auto; padding-top: 48px; padding-bottom: 20px; display: flex; justify-content: space-between; gap: 8px 32px; color: var(--soft); font-size: 14px; }
-footer p { margin: 0; }
-footer p:last-child { white-space: nowrap; }
+#receive #copy { width: 100%; margin-bottom: 12px; font-size: 20px; }
+.got { width: 100%; margin: 0 0 28px; max-height: 55vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 30px/1.3 Consolas, Menlo, monospace; user-select: all; -webkit-user-select: all; }
+
 @media (max-width: 760px) {
-  header { padding-top: 16px; padding-bottom: 20px; }
-  .pair { grid-template-columns: 1fr; gap: 0; }
-  textarea { flex: none; height: 96px; }
-  .under { margin-bottom: 0; }
-  .from { margin-top: 24px; }
-  footer { flex-direction: column; }
+  body { display: flex; flex-direction: column; }
+  .side, main, #send { display: contents; }
+  #send > *, #camera, #receive, footer { margin-left: 20px; margin-right: 20px; }
+  h1 { margin-top: 20px; margin-bottom: 16px; font-size: 24px; }
+  textarea { flex: none; width: auto; height: 84px; min-height: 0; font-size: 22px; }
+  .under { margin-top: 0; margin-bottom: 4px; }
+  .panel { position: static; order: 1; height: auto; min-height: 0; padding: 32px 0; }
+  .code { width: min(80%, 340px); }
+  video { aspect-ratio: 1; height: auto; }
+  .from { order: 2; margin-top: 24px; }
+  footer { order: 3; margin-top: auto; padding: 24px 0 20px; }
+  #receive { padding-top: 28px; }
+  body:has(#receive:not([hidden])) .side { display: contents; }
+  .got { font-size: 26px; }
 }

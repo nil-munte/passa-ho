@@ -13,46 +13,45 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nil-munte.github.io/passa-ho/">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <header><a href="./">Passa-ho</a></header>
-  <main>
-    <section id="send">
-      <div class="pair">
-        <div class="write">
-          <h1><label for="text">Escriu el text i escaneja'l amb el mòbil</label></h1>
-          <textarea id="text" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" autofocus></textarea>
-          <div class="under">
-            <span id="note" role="status"></span>
-            <button id="clear" class="link" type="button" hidden>Esborra</button>
-          </div>
+  <div class="side">
+    <main>
+      <section id="send">
+        <h1><label for="text">Escriu el text i escaneja'l amb el mòbil</label></h1>
+        <textarea id="text" placeholder="Una contrasenya, un enllaç…" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" autofocus></textarea>
+        <div class="under">
+          <span id="note" role="status"></span>
+          <button id="clear" class="link" type="button" hidden>Esborra</button>
         </div>
-        <div id="code" class="code empty"></div>
-      </div>
-      <p class="from">Del mòbil al PC: escriu el text en aquesta web des del mòbil i, al PC, <button id="scan" class="link" type="button">llegeix el QR amb la càmera</button>.</p>
-    </section>
+        <p class="from">Del mòbil al PC: escriu el text en aquesta web des del mòbil i, al PC, <button id="scan" class="link" type="button">llegeix el QR amb la càmera</button>.</p>
+      </section>
 
-    <section id="camera" hidden>
-      <h1>Ensenya el QR a la càmera</h1>
-      <p id="camnote" role="status"></p>
-      <video id="video" playsinline muted></video>
-      <button id="stop" class="link" type="button">Cancel·la</button>
-    </section>
+      <section id="camera" hidden>
+        <h1>Ensenya el QR a la càmera</h1>
+        <p id="camnote" role="status"></p>
+        <button id="stop" class="link" type="button">Cancel·la</button>
+      </section>
 
-    <section id="receive" hidden>
-      <p id="got" class="got"></p>
-      <button id="copy" type="button">Copia</button>
-      <a id="open" class="link" rel="noopener noreferrer" hidden>Obre l'enllaç</a>
-      <button id="again" class="link" type="button">Passa un altre text</button>
-    </section>
-  </main>
-  <footer>
-    <p>El text va dins del QR i no passa per cap servidor. Qui vegi el QR el pot llegir: s'esborra al cap de 2 minuts.</p>
-    <p><a href="https://github.com/nil-munte/passa-ho">Codi</a> · <a href="https://nil-munte.github.io">Nil Munté</a></p>
-  </footer>
-  <script src="qr.js"></script>
-  <script src="app.js"></script>
+      <section id="receive" hidden>
+        <p id="got" class="got"></p>
+        <button id="copy" type="button">Copia</button>
+        <a id="open" class="link" rel="noopener noreferrer" hidden>Obre l'enllaç</a>
+        <button id="again" class="link" type="button">Passa un altre text</button>
+      </section>
+    </main>
+    <footer>
+      <p>El text va dins del QR i no passa per cap servidor. Qui vegi el QR el pot llegir: s'esborra al cap de 2 minuts.</p>
+      <p><a href="https://github.com/nil-munte/passa-ho">Codi</a> · <a href="https://nil-munte.github.io">Nil Munté</a></p>
+    </footer>
+  </div>
+  <div class="panel">
+    <div id="code" class="code"></div>
+    <video id="video" playsinline muted hidden></video>
+  </div>
+  <script src="qr.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
