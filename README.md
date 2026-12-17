@@ -10,7 +10,7 @@ Passa una contrasenya, un enllaç o un text entre l'ordinador i el mòbil amb un
 
 De mòbil a mòbil va igual.
 
-**Del mòbil a l'ordinador:** obre la web a tots dos llocs, escriu el text al mòbil i, a l'ordinador, prem *Llegeix amb la càmera* i ensenya-hi el QR. Cal una càmera web.
+**Del mòbil a l'ordinador:** obre la web a tots dos llocs, escriu el text al mòbil i, a l'ordinador, prem *llegeix el QR amb la càmera* i ensenya-hi el QR. Cal una càmera web.
 
 ## Què passa amb el text
 

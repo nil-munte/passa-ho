@@ -17,49 +17,41 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header><a href="./">Passa-ho</a></header>
   <main>
     <section id="send">
-      <h1>Passa-ho amb un QR</h1>
-      <p class="lead">Escriu o enganxa el text i escaneja el QR amb la càmera del mòbil. Allà, només l'has de copiar.</p>
       <div class="pair">
         <div class="write">
-          <label for="text">Text, contrasenya o enllaç</label>
-          <textarea id="text" rows="7" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" autofocus></textarea>
+          <h1><label for="text">Escriu el text i escaneja'l amb el mòbil</label></h1>
+          <textarea id="text" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" autofocus></textarea>
           <div class="under">
             <span id="note" role="status"></span>
-            <button id="clear" class="quiet" type="button" hidden>Esborra</button>
+            <button id="clear" class="link" type="button" hidden>Esborra</button>
           </div>
         </div>
-        <div id="code" class="code empty"><p>Aquí sortirà el QR</p></div>
+        <div id="code" class="code empty"></div>
       </div>
-      <div class="from">
-        <p><strong>El tens al mòbil i el vols al PC?</strong> Obre aquesta web al mòbil, escriu-hi el text i ensenya el QR a la càmera del PC.</p>
-        <button id="scan" class="second" type="button">Llegeix amb la càmera</button>
-      </div>
+      <p class="from">Del mòbil al PC: escriu el text en aquesta web des del mòbil i, al PC, <button id="scan" class="link" type="button">llegeix el QR amb la càmera</button>.</p>
     </section>
 
     <section id="camera" hidden>
       <h1>Ensenya el QR a la càmera</h1>
-      <p id="camnote" class="lead" role="status"></p>
+      <p id="camnote" role="status"></p>
       <video id="video" playsinline muted></video>
-      <button id="stop" class="quiet" type="button">Cancel·la</button>
+      <button id="stop" class="link" type="button">Cancel·la</button>
     </section>
 
     <section id="receive" hidden>
-      <h1>Ja el tens aquí</h1>
       <p id="got" class="got"></p>
       <button id="copy" type="button">Copia</button>
-      <a id="open" class="button second" rel="noopener noreferrer" hidden>Obre l'enllaç</a>
-      <p class="lead" id="after">Quan tanquis aquesta pàgina, el text ja no hi serà.</p>
-      <button id="again" class="quiet" type="button">Passa un altre text</button>
+      <a id="open" class="link" rel="noopener noreferrer" hidden>Obre l'enllaç</a>
+      <button id="again" class="link" type="button">Passa un altre text</button>
     </section>
-
-    <footer>
-      <p><strong>El text no surt dels teus aparells.</strong> Va dins del QR, i el navegador no l'envia a cap servidor. La imatge de la càmera tampoc.
-        Qui pugui veure o fotografiar el QR també el pot llegir: s'amaga sol al cap de 2 minuts.</p>
-      <p><a href="https://github.com/nil-munte/passa-ho">Codi obert</a>, fet per <a href="https://nil-munte.github.io">Nil Munté</a></p>
-    </footer>
   </main>
+  <footer>
+    <p>El text va dins del QR i no passa per cap servidor. Qui vegi el QR el pot llegir: s'esborra al cap de 2 minuts.</p>
+    <p><a href="https://github.com/nil-munte/passa-ho">Codi</a> · <a href="https://nil-munte.github.io">Nil Munté</a></p>
+  </footer>
   <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>

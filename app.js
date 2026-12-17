@@ -48,8 +48,8 @@ function update() {
   const bytes = new TextEncoder().encode(text);
   $("clear").hidden = !text;
   $("note").textContent = "";
-  if (!text) return noQr("Aquí sortirà el QR");
-  if (bytes.length > MAX_BYTES) return noQr(`És massa llarg per a un QR. En sobren uns ${bytes.length - MAX_BYTES} caràcters.`);
+  if (!text) return noQr("");
+  if (bytes.length > MAX_BYTES) return noQr(`És massa llarg per a un QR. Escurça'l una mica.`);
   drawQr(`${SITE}#${pack(bytes)}`);
   timer = setTimeout(() => {
     $("text").value = "";
