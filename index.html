@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- connect-src, form-action i la resta, tancats: el navegador no deixa que la pàgina enviï res enlloc. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Passa-ho · Entre el PC i el mòbil amb un QR</title>
+  <meta name="description" content="Passa una contrasenya o un text entre l'ordinador i el mòbil amb un codi QR. Sense correus, sense compte i sense enviar res a cap servidor.">
+  <meta property="og:title" content="Passa-ho: entre el PC i el mòbil amb un QR">
+  <meta property="og:description" content="Escriu-ho, escaneja-ho i copia-ho. No s'envia res a cap servidor.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nil-munte.github.io/passa-ho/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="send">
+      <h1>Passa-ho amb un QR</h1>
+      <p class="lead">Escriu o enganxa el text i escaneja el QR amb la càmera del mòbil. Allà, només l'has de copiar.</p>
+      <div class="pair">
+        <div class="write">
+          <label for="text">Text, contrasenya o enllaç</label>
+          <textarea id="text" rows="7" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" autofocus></textarea>
+          <div class="under">
+            <span id="note" role="status"></span>
+            <button id="clear" class="quiet" type="button" hidden>Esborra</button>
+          </div>
+        </div>
+        <div id="code" class="code empty"><p>Aquí sortirà el QR</p></div>
+      </div>
+      <div class="from">
+        <p><strong>El tens al mòbil i el vols al PC?</strong> Obre aquesta web al mòbil, escriu-hi el text i ensenya el QR a la càmera del PC.</p>
+        <button id="scan" class="second" type="button">Llegeix amb la càmera</button>
+      </div>
+    </section>
+
+    <section id="camera" hidden>
+      <h1>Ensenya el QR a la càmera</h1>
+      <p id="camnote" class="lead" role="status"></p>
+      <video id="video" playsinline muted></video>
+      <button id="stop" class="quiet" type="button">Cancel·la</button>
+    </section>
+
+    <section id="receive" hidden>
+      <h1>Ja el tens aquí</h1>
+      <p id="got" class="got"></p>
+      <button id="copy" type="button">Copia</button>
+      <a id="open" class="button second" rel="noopener noreferrer" hidden>Obre l'enllaç</a>
+      <p class="lead" id="after">Quan tanquis aquesta pàgina, el text ja no hi serà.</p>
+      <button id="again" class="quiet" type="button">Passa un altre text</button>
+    </section>
+
+    <footer>
+      <p><strong>El text no surt dels teus aparells.</strong> Va dins del QR, i el navegador no l'envia a cap servidor. La imatge de la càmera tampoc.
+        Qui pugui veure o fotografiar el QR també el pot llegir: s'amaga sol al cap de 2 minuts.</p>
+      <p><a href="https://github.com/nil-munte/passa-ho">Codi obert</a>, fet per <a href="https://nil-munte.github.io">Nil Munté</a></p>
+    </footer>
+  </main>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
